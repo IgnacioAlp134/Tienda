@@ -33,6 +33,9 @@ public class Conexion {
             System.getLogger(Conexion.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }
+    public Connection getConnection() {
+    return conn;
+}
 
     public void Close() {
         try {

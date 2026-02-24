@@ -10,36 +10,57 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
-        <style>
-            table, th, td {
-                border: 1px solid black;
-                border-collapse: collapse;
-            }
-        </style>
+        <meta charset="UTF-8">
+        <title>Lista de Productos</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     </head>
     <body>
-        <a href="productos-form.jsp">Registrar nuevo producto</a>
-        <%
-            List<Producto> productoList = (List<Producto>) request.getAttribute("productoList");
-        %>
-        <table>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Precio</th>
-                <th>Stock</th>
-            </tr>
-            <% for (Producto producto : productoList) {%>
-            <tr>
-                <td><%=producto.getId()%></td>
-                <td><%=producto.getNombre()%></td>
-                <td><%=producto.getPrecio()%></td>
-                <td><%=producto.getStock()%></td>
-            </tr>
-            <%}%>
-        </table>
-        <a href="index.jsp">Regresar</a>
+        <nav class="navbar navbar-dark bg-dark px-3 mb-4">
+            <span class="navbar-brand">🛒 Tienda</span>
+        </nav>
+
+        <div class="container">
+            <h2 class="mb-3">Productos</h2>
+            <a href="productos-form.jsp" class="btn btn-primary mb-3">+ Registrar nuevo producto</a>
+
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <%
+                        List<Producto> productoList = (List<Producto>) request.getAttribute("productoList");
+                        for (Producto producto : productoList) {
+                    %>
+                    <tr>
+                        <td><%= producto.getId() %></td>
+                        <td><%= producto.getNombre() %></td>
+                        <td><%= producto.getPrecio() %></td>
+                        <td><%= producto.getStock() %></td>
+                        <td>
+                            <a href="ProductoServlet?action=edit&id=<%= producto.getId() %>" 
+                               class="btn btn-warning btn-sm">Editar</a>
+
+                            <a href="ProductoServlet?action=delete&id=<%= producto.getId() %>"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Seguro que deseas eliminar este producto?')">
+                               Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                    <% } %>
+                </tbody>
+            </table>
+
+            <a href="index.jsp" class="btn btn-secondary">Regresar</a>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>
